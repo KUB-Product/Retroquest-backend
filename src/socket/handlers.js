@@ -237,6 +237,15 @@ export function registerSocketHandlers(io) {
       io.to(room_id).emit('ice_next_q', { q_idx });
     });
 
+    // ── ice_prev_q (lead) ─────────────────────────────────
+    // Mirror of ice_next_q for jumping back to the previous question. Lead-only.
+    socket.on('ice_prev_q', async ({ q_idx }) => {
+      const room_id = bound(socket);
+      if (!room_id) return;
+      if (!(await leadCheck(socket))) return;
+      io.to(room_id).emit('ice_prev_q', { q_idx });
+    });
+
     // ── react  (any player reacts to another player with an emoji) ──
     socket.on('react', ({ to_player_id, emoji }) => {
       const room_id = bound(socket);
